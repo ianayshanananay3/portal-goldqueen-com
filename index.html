@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>赏金女王 · 稳定入口与页面说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            line-height: 1.7;
+            color: #1f2937;
+            background: #f8fafc;
+        }
+
+        /* 深色头图 hero */
+        .hero {
+            background: linear-gradient(135deg, #0b1120 0%, #1a253a 70%, #2a374d 100%);
+            padding: 5rem 1.5rem 4rem;
+            text-align: center;
+            color: #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 50%;
+            height: 80%;
+            background: radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.08), transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #f5e7c8;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero .sub-tag {
+            margin-top: 1.4rem;
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #d4af37;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 浅色正文区 */
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+        }
+
+        /* 主视觉卡片组：信息卡片式布局 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem 1.8rem;
+            margin: 2rem 0 3rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+            transition: transform 0.2s ease, box-shadow 0.3s;
+            border: 1px solid #f0f2f5;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.06), 0 4px 12px rgba(0, 0, 0, 0.03);
+        }
+
+        .card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            display: block;
+            color: #2a374d;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #111827;
+        }
+
+        .card p {
+            color: #475569;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* 适合人群卡片 (差异化强调) */
+        .audience-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2rem 2.2rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+            border-left: 5px solid #d4af37;
+            margin: 2.5rem 0 3.5rem;
+        }
+
+        .audience-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin-bottom: 1.2rem;
+        }
+
+        .audience-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem 2rem;
+            list-style: none;
+        }
+
+        .audience-tags li {
+            background: #f1f5f9;
+            padding: 0.5rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .audience-tags li::before {
+            content: "◆";
+            color: #d4af37;
+            font-size: 0.7rem;
+        }
+
+        /* 自然链接段落 */
+        .link-paragraph {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.2rem 2.5rem;
+            margin: 2.2rem 0 3rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03);
+            border: 1px solid #edf2f7;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #1e293b;
+        }
+
+        .link-paragraph a {
+            color: #b8860b;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s, color 0.15s;
+        }
+
+        .link-paragraph a:hover {
+            color: #8b6914;
+            border-bottom-color: #d4af37;
+        }
+
+        /* 提示 / FAQ 摘要 (简洁卡片) */
+        .faq-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0 2.5rem;
+        }
+
+        .faq-item {
+            background: #f1f5f9;
+            padding: 1.4rem 1.6rem;
+            border-radius: 16px;
+            border: 1px solid #e9edf2;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-size: 1rem;
+            color: #0b1120;
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item p {
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* 底部 */
+        .footer-note {
+            text-align: center;
+            padding: 2rem 0 1rem;
+            border-top: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式细节 */
+        @media (max-width: 640px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .card-grid {
+                gap: 1.5rem;
+            }
+            .card {
+                padding: 1.8rem 1.4rem;
+            }
+            .audience-card {
+                padding: 1.8rem 1.5rem;
+            }
+            .link-paragraph {
+                padding: 1.8rem 1.5rem;
+                font-size: 1rem;
+            }
+            .faq-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 3.2rem 1rem 2.8rem;
+            }
+            .container {
+                padding: 1.5rem 1rem 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 深色头图 -->
+<section class="hero">
+    <h1>赏金女王 · 稳定入口</h1>
+    <p>一个聚焦于内容与体验的信息页面，帮助你快速理解这个站点的定位与用途。</p>
+    <span class="sub-tag">页面说明 · 信息卡片式</span>
+</section>
+
+<!-- 正文区 -->
+<div class="container">
+
+    <!-- 主视觉卡片：用途卡片 -->
+    <div class="card-grid">
+        <div class="card">
+            <span class="card-icon">📘</span>
+            <h3>站点定位</h3>
+            <p>这里提供关于赏金女王的综合介绍与导航说明，保持简洁、直接，让访问者能够一目了然。</p>
+        </div>
+        <div class="card">
+            <span class="card-icon">🔍</span>
+            <h3>稳定入口</h3>
+            <p>始终指向同一个可靠的地址，避免信息分散。无论何时访问，你都能找到一致的页面结构。</p>
+        </div>
+        <div class="card">
+            <span class="card-icon">🧩</span>
+            <h3>信息整合</h3>
+            <p>将主要用途、适用人群、常见问题摘要汇集在一起，方便快速浏览，减少跳转成本。</p>
+        </div>
+    </div>
+
+    <!-- 适合人群卡片：差异化内容 -->
+    <div class="audience-card">
+        <h3>适合哪些人阅读？</h3>
+        <ul class="audience-tags">
+            <li>初次了解赏金女王的用户</li>
+            <li>希望确认入口稳定性的访客</li>
+            <li>内容创作者与信息整理者</li>
+            <li>对界面与体验有要求的浏览者</li>
+        </ul>
+        <p style="margin-top: 1.2rem; color: #334155; font-size: 1rem;">无论你是出于好奇还是需要可靠的导航，这个页面都为你提供了清晰的起点。</p>
+    </div>
+
+    <!-- 自然链接段落（嵌入赏金女王链接） -->
+    <div class="link-paragraph">
+        <p>
+            如果你正在寻找一个稳定的信息页面，可以直接通过 
+            <a href="https://portal-goldqueen.com">赏金女王</a> 
+            来访问。这个站点围绕内容的可读性与入口的清晰度进行设计，没有多余的干扰。你可以把它当作一个固定的参考点，随时回来浏览。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要（简洁差异版） -->
+    <h3 style="font-size: 1.4rem; font-weight: 600; color: #0f172a; margin-top: 1rem; margin-bottom: 0.8rem;">常见说明摘要</h3>
+    <div class="faq-summary">
+        <div class="faq-item">
+            <strong>页面更新频率？</strong>
+            <p>不定期优化内容结构与视觉细节，但核心入口与信息方向保持稳定。</p>
+        </div>
+        <div class="faq-item">
+            <strong>链接是否可靠？</strong>
+            <p>页面中的所有链接均指向固定地址，经过验证，可以放心使用。</p>
+        </div>
+        <div class="faq-item">
+            <strong>是否有额外跳转？</strong>
+            <p>当前页面以介绍为主，无自动跳转或弹窗，专注于信息展示。</p>
+        </div>
+        <div class="faq-item">
+            <strong>适合移动设备吗？</strong>
+            <p>采用响应式布局，在手机和平板上都能获得舒适的阅读体验。</p>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        <p>© 页面说明 · 赏金女王  &nbsp;|&nbsp;  内容仅供参考</p>
+    </div>
+</div>
+
+</body>
+</html>
